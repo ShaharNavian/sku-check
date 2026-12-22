@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>בדיקת מק״ט</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="בדיקת מק״ט של מוצר סופר. בוחרים מספר קבוצה, מזינים מק״ט ומקבלים מסך ירוק עם וי והאות ג, או מסך אדום עם איקס ואפשרות לנסות שוב. SKU checker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap">
+<style>
+:root{--bg:#f2f5f3;--card:#fff;--fg:#14211b;--muted:#5d6b64;--line:#c9d3ce;--go:#0f8a4b;--stop:#c62f2f;color-scheme:light}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 Rubik,system-ui,Arial,sans-serif;direction:rtl}
+main{box-sizing:border-box;min-height:100%;max-width:420px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:18px;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{margin:0;font-size:2rem;font-weight:800}
+p{margin:0}
+.sub{color:var(--muted)}
+label{display:block;font-weight:500;margin-bottom:6px}
+input{box-sizing:border-box;width:100%;font:500 1.5rem Rubik,system-ui,sans-serif;letter-spacing:.06em;padding:14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);direction:ltr;text-align:center}
+input:focus-visible{outline:3px solid var(--go);outline-offset:1px}
+form{display:flex;flex-direction:column;gap:16px}
+button{font:800 1.2rem Rubik,system-ui,sans-serif;padding:16px;border:0;border-radius:12px;background:var(--fg);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:500;margin-bottom:6px;padding:0}
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.groups label{margin:0;position:relative}
+.groups input{position:absolute;opacity:0;inset:0;margin:0}
+.groups span{display:block;text-align:center;font:800 1.5rem Rubik,system-ui,sans-serif;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+.groups input:checked+span{background:var(--go);border-color:var(--go);color:#fff}
+.groups input:focus-visible+span{outline:3px solid var(--fg);outline-offset:2px}
+#error{color:var(--stop);font-weight:500;min-height:1.5em}
+.screen{position:fixed;inset:0;z-index:20;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:24px;color:#fff;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 32px) 24px calc(env(safe-area-inset-bottom,0px) + 32px)}
+.screen>:first-child{margin-top:auto}.screen>:last-child{margin-bottom:auto}
+#ok{background:radial-gradient(circle at 50% 35%,#1aa85f,#0a6b39)}
+#bad{background:radial-gradient(circle at 50% 35%,#dc4444,#9c1f1f)}
+.screen h2{margin:0;font-size:2.2rem;font-weight:800}
+.screen p{font-size:1.25rem;white-space:pre-line}
+#okText{font-size:1.6rem;font-weight:500;text-wrap:balance}
+.screen button{background:#fff;color:var(--fg);min-width:220px}
+#bad button{color:var(--stop)}
+svg{width:min(240px,65vw);height:auto;flex:none}
+.screen:not([hidden]) svg{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.5)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.screen svg{animation:none!important}}
+</style>
+
+<main>
+  <div><h1>בדיקת מק״ט</h1><p class="sub">בחרו קבוצה, הזינו מק״ט ולחצו על בדיקה</p></div>
+  <form id="form" novalidate autocomplete="off">
+    <fieldset>
+      <legend>מספר קבוצה</legend>
+      <div class="groups">
+        <label><input type="radio" name="group" id="g1" value="1"><span>1</span></label>
+        <label><input type="radio" name="group" id="g2" value="2"><span>2</span></label>
+        <label><input type="radio" name="group" id="g3" value="3"><span>3</span></label>
+      </div>
+    </fieldset>
+    <div><label for="sku">מק״ט</label><input id="sku" type="text" inputmode="numeric" enterkeyhint="done"></div>
+    <p id="error" role="alert"></p>
+    <button type="submit">בדיקה</button>
+  </form>
+</main>
+
+<div class="screen" id="ok" hidden>
+  <svg viewBox="0 0 240 240" role="img" aria-label="וי והאות ג">
+    <circle cx="120" cy="120" r="114" fill="none" stroke="#fff" stroke-width="4"/>
+    <circle cx="120" cy="120" r="102" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 8"/>
+    <circle cx="120" cy="120" r="90" fill="#fff"/>
+    <text x="120" y="138" text-anchor="middle" direction="rtl" font-family="Rubik,Arial,sans-serif" font-weight="800" font-size="110" fill="#0a6b39">ג</text>
+    <circle cx="190" cy="192" r="36" fill="#ffd54a" stroke="#0a6b39" stroke-width="5"/>
+    <path d="M173 193l12 12 23-25" fill="none" stroke="#0a6b39" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <p id="okText"></p>
+  <button type="button" data-back>בדיקה נוספת</button>
+</div>
+
+<div class="screen" id="bad" hidden>
+  <svg viewBox="0 0 240 240" role="img" aria-label="איקס">
+    <circle cx="120" cy="120" r="110" fill="#fff"/>
+    <path d="M80 80l80 80M160 80l-80 80" stroke="#c62f2f" stroke-width="22" stroke-linecap="round"/>
+  </svg>
+  <h2>לא תואם</h2>
+  <p>המק״ט שהוזן אינו נכון</p>
+  <button type="button" data-back>חזרה וניסיון נוסף</button>
+</div>
+
+<script>
+// ====== להחלפה ======
+const SKUS = ["8276", "7254", "7261", "1617", "8509"];
+const DESTINATIONS = {
+  "1": "קופי",
+  "2": "לשכת המפמר (אל תהיו סתומים לא ללכת למשרד של רוני, לכו ללשכה)",
+  "3": "קופי"
+};
+// =====================
+
+const $ = id => document.getElementById(id);
+const clean = v => v.replace(/[\s\u200e\u200f-]/g, "");
+
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const group = document.querySelector('input[name="group"]:checked');
+  const sku = clean($("sku").value);
+  if (!group) { $("error").textContent = "צריך לבחור מספר קבוצה"; return; }
+  if (!sku) { $("error").textContent = "צריך להזין מק״ט"; return; }
+  $("error").textContent = "";
+  const match = SKUS.includes(sku);
+  if (match) $("okText").textContent = `יפה הצלחתם במשימה לכו ל${DESTINATIONS[group.value]} למשימה הבאה!`;
+  document.activeElement.blur();
+  document.querySelector("main").inert = true;
+  $(match ? "ok" : "bad").hidden = false;
+});
+document.querySelectorAll("[data-back]").forEach(btn => btn.addEventListener("click", () => {
+  btn.parentElement.hidden = true;
+  document.querySelector("main").inert = false;
+}));
+</script>
+
+</body>
+</html>
